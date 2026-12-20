@@ -1,12 +1,16 @@
-﻿# 🚀 Salesforce Studies & Projects
+﻿# Salesforce Studies
 
-Repositório dedicado aos estudos práticos e projetos de desenvolvimento na plataforma Salesforce.
+Estudos e projetos de desenvolvimento Salesforce (Apex, Visualforce, Aura, LWC e integracoes).
 
-## 📂 Conteúdo
+## Estrutura
 
-- **Tipos de Dados:** Estudo de tipos primitivos e estruturais.
-- **Coleções:** Manipulação prática de List, Set e Map.
+- `force-app/`: codigo do projeto (classes, triggers, objetos, componentes)
+- `projetos/`: projetos completos (academia, controle de estoque, passagens)
+- `exercicios-curso/`: exercicios do curso Desenvolvedor Salesforce (SouForce)
+- `docs/`: anotacoes de estudo
+- `scripts/`: scripts de apoio (Apex anonimo, validacao)
+- `arquivo-rascunhos/`: codigo antigo guardado
 
-## 🎯 Objetivo
+## Objetivo
 
-Consolidar fundamentos sólidos para atuação como Desenvolvedor Salesforce Júnior, entregando código limpo e bem estruturado.
+Consolidar a base para atuar como Desenvolvedor Salesforce Junior, com codigo limpo e testado.

@@ -11,3 +11,5 @@ apex-scripts/
 hs_err_pid*.log
 replay_pid*.log
 *.pkl
+
+test-results/
