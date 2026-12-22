@@ -21,20 +21,20 @@ public with sharing class TicketsController {
     }
 
     @AuraEnabled
-    public static List<RetornoVooTO> getVoos(String aeroportoOrigem, String aeroportDestino, String dataPartida, String dataRetorno){
+    public static List<RetornoVooTO> getVoos(String aeroportoOrigem, String aeroportoDestino, String dataPartida, String dataRetorno){
         Date dtPartida = dateParse(dataPartida);
         Date dtRetorno = dateParse(dataRetorno);
 
         List<Voo__c> voosOrigem = [SELECT Id, Name, Aeroporto_Chegada__r.Sigla__c, Aeroporto_Partida__r.Sigla__c, Valor__c,
                                    Duracao__c, Companhia__c, Hora_de_Partida__c, Hora_de_Chegada__c, Data_Partida__c, Data_Chegada__c
                                    FROM Voo__c
-                                   WHERE Data_Partida__c =: dtPartida AND Aeroporto_Partida__c =: aeroportoOrigem AND Aeroporto_Chegada__c =: aeroportDestino
+                                   WHERE Data_Partida__c =: dtPartida AND Aeroporto_Partida__c =: aeroportoOrigem AND Aeroporto_Chegada__c =: aeroportoDestino
                                    WITH SECURITY_ENFORCED];
 
         List<Voo__c> voosDestino = [SELECT Id, Name, Aeroporto_Chegada__r.Sigla__c, Aeroporto_Partida__r.Sigla__c, Valor__c,
                                     Duracao__c, Companhia__c, Hora_de_Partida__c, Hora_de_Chegada__c, Data_Partida__c, Data_Chegada__c
                                     FROM Voo__c
-                                    WHERE Data_Partida__c =: dtRetorno AND Aeroporto_Partida__c =: aeroportDestino AND Aeroporto_Chegada__c =: aeroportoOrigem
+                                    WHERE Data_Partida__c =: dtRetorno AND Aeroporto_Partida__c =: aeroportoDestino AND Aeroporto_Chegada__c =: aeroportoOrigem
                                     WITH SECURITY_ENFORCED];
 
         List<RetornoVooTO> result = new List<RetornoVooTO>();

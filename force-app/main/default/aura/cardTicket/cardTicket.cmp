@@ -20,7 +20,7 @@
 
     <lightning:card>
         <div class="slds-grid slds-grid_align-space">
-            <div class="slds-col">
+            <div class="slds-col slds-m-top_large">
                 <p>{!v.companhiaOrigem}</p>
                 <p>{!v.companhiaDestino}</p>
             </div>
