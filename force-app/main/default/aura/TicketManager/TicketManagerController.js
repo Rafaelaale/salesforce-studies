@@ -1,9 +1,13 @@
 ({
     init : function(component, event, helper) {
-        let aeroportoOrigem = 'ID';
-        let aeroportoDestino = 'ID';
-        let dataPartida = '2021-01-10';
-        let dataRetorno = '2021-01-15';
+        component.set("v.minDate", helper.getToday());
+    },
+
+    handleClick : function(component, event, helper) {
+        let aeroportoOrigem = component.get("v.aeroportoOrigem");
+        let aeroportoDestino = component.get("v.aeroportoDestino");
+        let dataPartida = component.get("v.dataPartida");
+        let dataRetorno = component.get("v.dataRetorno");
 
         helper.loadVoos(component, aeroportoOrigem, aeroportoDestino, dataPartida, dataRetorno);
     },
@@ -16,6 +20,6 @@
     },
 
     afterScriptsLoaded : function(component, event, helper) {
-        window.console.log('Script carregado com sucesso.');
+        window.console.log("Carregado com sucesso.");
     }
 })

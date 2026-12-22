@@ -10,10 +10,10 @@
         action.setCallback(this, function(result) {
             let state = result.getState();
 
-            if (state == 'SUCCESS') {
+            if (state === 'SUCCESS') {
                 let modo24h = component.get('v.modo24h');
-
                 let data = result.getReturnValue();
+
                 if (modo24h) {
                     for (let i = 0; i < data.length; i++) {
                         data[i].vooIda.Hora_de_Chegada__c = window.Formatter.format(data[i].vooIda.Hora_de_Chegada__c, false);
@@ -22,11 +22,19 @@
                         data[i].vooVolta.Hora_de_Partida__c = window.Formatter.format(data[i].vooVolta.Hora_de_Partida__c, false);
                     }
                 }
+
                 component.set('v.voos', data);
-            } else if (state == 'ERROR') {
+            } else if (state === 'ERROR') {
                 window.console.error(result.getError());
             }
         });
+
         $A.enqueueAction(action);
+    },
+
+    getToday : function() {
+        //2021-01-15
+        const today = new Date();
+        return today.getFullYear() + '-' + ((today.getMonth() + 1) > 10 ? (today.getMonth() + 1) : '0' + (today.getMonth() + 1)) + '-' + (today.getDate() > 10 ? today.getDate() : '0' + today.getDate());
     }
 })
