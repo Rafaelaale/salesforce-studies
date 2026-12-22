@@ -1,0 +1,1 @@
+// helper do cardTicketLwc
