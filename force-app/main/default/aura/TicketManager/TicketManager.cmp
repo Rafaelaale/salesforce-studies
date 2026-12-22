@@ -2,6 +2,7 @@
     <aura:attribute name="voos" type="Object" default="[]"/>
     <aura:handler name="init" value="this" action="{!c.init}"/>
     <aura:attribute name="moeda" type="String" default="BRL"/>
+    <aura:handler name="ticketEventClick" event="c:ticketEventClick" action="{!c.handlerEventClick}"/>
 
     <aura:iteration items="{!v.voos}" var="voo">
         <c:cardTicket vooIda="{!voo.vooIda}"

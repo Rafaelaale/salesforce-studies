@@ -3,6 +3,7 @@
     <aura:attribute name="vooIda" type="Object" default="{}" />
     <aura:attribute name="vooVolta" type="Object" default="{}" />
     <aura:attribute name="moeda" type="String" default="USD" />
+    <aura:registerEvent name="ticketEventClick" type="c:ticketEventClick"/>
 
     <lightning:card>
         <div class="slds-grid slds-grid_align-space">
