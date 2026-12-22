@@ -3,7 +3,10 @@ import { LightningElement } from 'lwc';
 export default class Templatestruefalse extends LightningElement {
 
     connectedCallback() {
-        this.verdadeiro = true;
-        this.falso = false;
+        this.data = [
+            { name: 'Fernando Sousa' },
+            { name: 'Lucas Guibell' },
+            { name: 'Arthur Assis' }
+        ];
     }
 }
