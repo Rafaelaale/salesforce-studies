@@ -13,5 +13,9 @@
         const idVooVolta = event.getParam("IdVooVolta");
 
         window.console.log(idVooIda, idVooVolta);
+    },
+
+    afterScriptsLoaded : function(component, event, helper) {
+        window.console.log('Script carregado com sucesso.');
     }
 })

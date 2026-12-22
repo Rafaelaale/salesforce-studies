@@ -2,9 +2,10 @@
     <aura:attribute name="voos" type="Object" default="[]"/>
     <aura:handler name="init" value="this" action="{!c.init}"/>
     <aura:attribute name="moeda" type="String" default="BRL"/>
-    <aura:attribute name="mode24h" type="Boolean" default="false" />
+    <aura:attribute name="modo24h" type="Boolean" default="false" />
     <aura:handler name="ticketEventClick" event="c:ticketEventClick" action="{!c.handlerEventClick}"/>
 
+    <ltng:require scripts="{!$Resource.formatter}" afterScriptsLoaded="{!c.afterScriptsLoaded}" />
     <aura:iteration items="{!v.voos}" var="voo">
         <c:cardTicket vooIda="{!voo.vooIda}"
                       vooVolta="{!voo.vooVolta}"
