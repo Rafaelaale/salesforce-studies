@@ -1,5 +1,8 @@
-import { LightningElement, api } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import { loadScript } from 'lightning/platformResourceLoader';
+import pubsubLib from '@salesforce/resourceUrl/PubSub';
+import { CurrentPageReference } from 'lightning/navigation';
 
 export default class ToastOptions extends LightningElement {
 
@@ -20,8 +23,28 @@ export default class ToastOptions extends LightningElement {
     @api mode;
     @api buttonLabel;
 
+    @wire(CurrentPageReference) pageRef;
+
+    connectedCallback() {
+        loadScript(this, pubsubLib).then(() => {
+            window.console.log('PubSub carregado com sucesso.');
+        }).catch(error => {
+            window.console.log(error);
+        });
+    }
+
     handlerVariantChanged(event) {
         this.variant = event.detail.value;
+
+        window.pubsub.fireEvent(this.pageRef, 'selectedVariant', {
+            detail: {
+                variant: this.variant
+            }
+        });
+    }
+
+    disconnectedCallback() {
+        window.pubsub.unregisterAllListeners(this);
     }
 
     handlerModeChanged(event) {
