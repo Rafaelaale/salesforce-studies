@@ -1,34 +1,30 @@
-import { LightningElement, api, track, wire } from 'lwc';
-import getDado from '@salesforce/apex/lookupFieldController.getObjectDetails';
+import { LightningElement, api } from 'lwc';
 
 export default class CardTicketLwc extends LightningElement {
-    @api recordId;
-    @api objectApiName;
+    @api vooIda;
+    @api vooVolta;
+    @api moeda;
 
-    @track mensagem;
-    @track data;
-    @wire(getDado, {ObjectName: '$objectApiName'})
-    record({error, data}) {
-        if (error) {
-            window.console.log(error);
-        }
-        else {
-            this.data = data;
-        }
-    }
-
-    connectedCallback() {
-        window.console.log(this.recordId);
-        this.mensagem = 'Olá mundo!';
-
-        getDado({ObjectName: this.objectApiName}).then(result => {
-            window.console.log(result);
-        }).catch(error => {
-            window.console.log(error);
+    reservaHandleClick() {
+        let compEvent = new CustomEvent('ticketEventClick', {
+            detail: {
+                IdVooIda: this.vooIda.Id,
+                IdVooVolta: this.vooVolta.Id
+            }
         });
+
+        this.dispatchEvent(compEvent);
     }
 
-    handlerClick(event) {
-        this.mensagem = 'Você clicou no botão';
+    get vooIdaDiaDiferente() {
+        return this.vooIda.Data_Partida__c !== this.vooIda.Data_Chegada__c;
+    }
+
+    get vooVoltaDiaDiferente() {
+        return this.vooVolta.Data_Partida__c !== this.vooVolta.Data_Chegada__c;
+    }
+
+    get valorTotal() {
+        return this.vooIda.Valor__c + this.vooVolta.Valor__c;
     }
 }
