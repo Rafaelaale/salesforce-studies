@@ -1,5 +1,9 @@
 <template>
-    <lightning-card title="Olá Mundo">
-        <lightning-button variant="brand" label="OK"></lightning-button>
-    </lightning-card>
+    <h1>{recordId}</h1>
+    <h2>{mensagem}</h2>
+    <lightning-button label="Clique aqui" onclick={handlerClick}></lightning-button>
+    <template if:true={data}>
+        <h1>{data.label}</h1>
+        <h2>{data.pluralLabel}</h2>
+    </template>
 </template>
