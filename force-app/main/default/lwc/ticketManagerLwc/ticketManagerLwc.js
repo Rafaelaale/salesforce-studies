@@ -7,14 +7,21 @@ export default class TicketManagerLwc extends LightningElement {
     @api recordId;
     @api moeda;
     @api modo24h;
-    @api aeroportoOrigem;
-    @api aeroportoDestino;
-    @api dtPartida;
-    @api dtRetorno;
 
     @track voos;
     @track minDate;
     @track hasResult;
+
+    @track aeroportoOrigem;
+    @track aeroportoDestino;
+    @track dtPartida;
+    @track dtRetorno;
+
+    moedas = [
+        { label: 'Real R$', value: 'BRL' },
+        { label: 'Dólar $', value: 'USD' },
+        { label: 'Euro €', value: 'EUR' }
+    ];
 
     connectedCallback() {
         this.minDate = this.getToday();
@@ -22,6 +29,26 @@ export default class TicketManagerLwc extends LightningElement {
 
     handleClick() {
         this.loadVoos(this.aeroportoOrigem, this.aeroportoDestino, this.dtPartida, this.dtRetorno);
+    }
+
+    handlerMoedaChange(event) {
+        this.moeda = event.detail.value;
+    }
+
+    lookupHandlerChange(event) {
+        if (event.detail.name === 'aeroportoOrigem') {
+            this.aeroportoOrigem = event.detail.value;
+        } else if (event.detail.name === 'aeroportoDestino') {
+            this.aeroportoDestino = event.detail.value;
+        }
+    }
+
+    handlerDataPartidaChanged(event) {
+        this.dtPartida = event.detail.value;
+    }
+
+    handlerDataRetornoChanged(event) {
+        this.dtRetorno = event.detail.value;
     }
 
     handleEventClick(event) {
