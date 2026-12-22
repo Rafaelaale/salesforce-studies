@@ -9,7 +9,11 @@ public with sharing class AccountAdressService {
         HttpRequest request = new HttpRequest();
         request.setMethod('GET');
         request.setEndpoint('https://viacep.com.br/ws/'+zipCode+'/json/');
-        con.addHttpRequest(request);
+
+        State state = new State();
+        state.request = request;
+        state.requestLabel = con.addHttpRequest(request);
+        con.state = state;
 
         return con;
     }
@@ -20,5 +24,10 @@ public with sharing class AccountAdressService {
         HttpResponse response = Continuation.getResponse(labels[0]);
 
         return (Map<String,Object>) JSON.deserializeUntyped(response.getBody());
+    }
+
+    public class State {
+        public HttpRequest request;
+        public String requestLabel;
     }
 }
