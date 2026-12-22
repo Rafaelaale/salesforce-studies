@@ -1,3 +1,8 @@
 import { LightningElement } from 'lwc';
 
-export default class ScreenMeuComponente extends LightningElement {}
+export default class ScreenMeuComponente extends LightningElement {
+
+    handlerEventClick(event) {
+        window.console.log(event.detail.value);
+    }
+}
