@@ -1,3 +1,4 @@
 <design:component>
-
+    <design:attribute name="mode24h" label="Modo 24h" description="Mostra hora no formato 24h"/>
+    <design:attribute name="moeda" label="Indique a moeda padrão" datasource="BRL, USD, EUR"/>
 </design:component>
