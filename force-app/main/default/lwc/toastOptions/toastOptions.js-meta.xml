@@ -10,4 +10,11 @@
         <target>lightning__RecordPage</target>
         <target>lightning__Tab</target>
     </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+            <property name="mode" label="Mode" default="dismissable" type="String" datasource="dismissable,pester,sticky"/>
+            <property name="buttonLabel" label="Label do Botão" default="Me clique" type="String"/>
+        </targetConfig>
+    </targetConfigs>
 </LightningComponentBundle>
