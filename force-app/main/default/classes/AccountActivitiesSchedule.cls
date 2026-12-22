@@ -10,7 +10,7 @@ public with sharing class AccountActivitiesSchedule implements Schedulable{
         for(Opportunity opp : opportunities){
             taskToInsert.add(new Task(WhatId=opp.accountId
                                     , OwnerId = opp.OwnerId
-                                    , ActivityDate = Date.today().addDays(1)
+                                    , ActivityDate = System.now().addDays(1).date()
                                     , Subject='Follow-up'
                                     )
                             );
