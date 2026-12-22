@@ -2,6 +2,8 @@ import { LightningElement, api, track } from 'lwc';
 import getVoos from '@salesforce/apex/TicketsController.getVoos';
 import createTicket from '@salesforce/apex/TicketsController.createTicket';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import { loadScript } from 'lightning/platformResourceLoader';
+import formatterLib from '@salesforce/resourceUrl/formatter';
 
 export default class TicketManagerLwc extends LightningElement {
     @api recordId;
@@ -25,6 +27,12 @@ export default class TicketManagerLwc extends LightningElement {
 
     connectedCallback() {
         this.minDate = this.getToday();
+
+        loadScript(this, formatterLib).then(() => {
+            window.console.log('Carregado com sucesso.');
+        }).catch(error => {
+            window.console.log(error);
+        });
     }
 
     handleClick() {
