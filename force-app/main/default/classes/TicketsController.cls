@@ -1,26 +1,69 @@
 public with sharing class TicketsController {
+    @AuraEnabled(cacheable=true)
+    public static List<Aeroporto__c> getAeroportos(String search) {
+        search += '%';
 
-    @AuraEnabled
-    public static String getToday() {
-        return System.today().format();
+        return [SELECT Id, Name, Estado__r.Name, Sigla__c
+                FROM Aeroporto__c
+                WHERE Name LIKE :search OR
+                      Estado__r.Name LIKE :search OR
+                      Sigla__c LIKE :search
+                WITH SECURITY_ENFORCED];
+    }
+
+    //2020-12-15
+    private static Date dateParse(String dateString) {
+        List<String> dt = dateString.split('-');
+        Date dtResult = Date.newInstance(Integer.valueOf(dt.get(0)), Integer.valueOf(dt.get(1)), Integer.valueOf(dt.get(2)));
+
+        return dtResult;
     }
 
     @AuraEnabled
-    public static List<Voo__c> loadVoos(String aeroportoOrigemId, String aeroportoDestinoId, Date dataPartida, Date dataRetorno) {
-        // Implementar l�gica de busca de voos
-        // Exemplo simples:
-        List<Voo__c> voos = [SELECT Id, Name, AeroportoOrigem__r.Name, AeroportoDestino__r.Name, Data_de_Partida__c, Hora_de_Partida__c, Preco__c FROM Voo__c LIMIT 10];
-        return voos;
+    public static String getVoos(String aeroportoOrigem, String aeroportDestino, String dataPartida, String dataRetorno){
+        Date dtPartida = dateParse(dataPartida);
+        Date dtRetorno = dateParse(dataRetorno);
+
+        List<Voo__c> voosOrigem = [SELECT Id, Name, Aeroporto_Chegada__r.Sigla__c, Aeroporto_Partida__r.Sigla__c, Valor__c
+                                   FROM Voo__c
+                                   WHERE Data_Partida__c =: dtPartida AND Aeroporto_Partida__c =: aeroportoOrigem AND Aeroporto_Chegada__c =: aeroportDestino
+                                   WITH SECURITY_ENFORCED];
+
+        List<Voo__c> voosDestino = [SELECT Id, Name, Aeroporto_Chegada__r.Sigla__c, Aeroporto_Partida__r.Sigla__c, Valor__c
+                                    FROM Voo__c
+                                    WHERE Data_Partida__c =: dtRetorno AND Aeroporto_Partida__c =: aeroportDestino AND Aeroporto_Chegada__c =: aeroportoOrigem
+                                    WITH SECURITY_ENFORCED];
+
+        Map<Voo__c, Voo__c> result = new Map<Voo__c, Voo__c>();
+        for(Voo__c vooOrigem: voosOrigem) {
+            for(Voo__c vooDestino: voosDestino) {
+                result.put(vooOrigem, vooDestino);
+            }
+        }
+        return JSON.serialize(result);
     }
 
     @AuraEnabled
-    public static Id createTicket(Id accountId, Id idVooIda, Id idVooVolta) {
-        Ticket__c newTicket = new Ticket__c(
-            Account__c = accountId,
-            Voo_Ida__c = idVooIda,
-            Voo_Volta__c = idVooVolta
-        );
-        insert newTicket;
-        return newTicket.Id;
+    public static Ticket__c createTicket(String accountId, String vooIdaId, String vooVoltaId) {
+        if (Schema.SObjectType.Ticket__c.isCreateable()) {
+            Ticket__c ticket = new Ticket__c();
+            if (Schema.SObjectType.Ticket__c.fields.Account__c.isCreateable()) {
+                ticket.Account__c = accountId;
+            }
+
+            if (Schema.SObjectType.Ticket__c.fields.Voo_Ida__c.isCreateable()) {
+                ticket.Voo_Ida__c = vooIdaId;
+            }
+
+            if (Schema.SObjectType.Ticket__c.fields.Voo_Volta__c.isCreateable()) {
+                ticket.Voo_Volta__c = vooVoltaId;
+            }
+
+            insert ticket;
+
+            return ticket;
+        } else {
+            throw new AuraHandledException('Você não tem permissão para criar um ticket, contact o Administrador');
+        }
     }
 }
