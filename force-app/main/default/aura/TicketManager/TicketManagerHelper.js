@@ -1,40 +1,36 @@
-({
-    loadVoos : function(component, aeroportoOrigem, aeroportoDestino, dataPartida, dataRetorno) {
-        let action = component.get('c.getVoos');
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId" access="global" controller="TicketsController">
+    <aura:attribute name="voos" type="Object" default="[]"/>
+    <aura:handler name="init" value="this" action="{!c.init}"/>
+    <aura:attribute name="moeda" type="String" default="BRL"/>
+    <aura:attribute name="modo24h" type="Boolean" default="false" />
+    <aura:attribute name="aeroportoOrigem" type="String"/>
+    <aura:attribute name="aeroportoDestino" type="String"/>
 
-        action.setParam('aeroportoOrigem', aeroportoOrigem);
-        action.setParam('aeroportoDestino', aeroportoDestino);
-        action.setParam('dataPartida', dataPartida);
-        action.setParam('dataRetorno', dataRetorno);
+    <aura:handler name="ticketEventClick" event="c:ticketEventClick" action="{!c.handlerEventClick}"/>
 
-        action.setCallback(this, function(result) {
-            let state = result.getState();
-
-            if (state === 'SUCCESS') {
-                let modo24h = component.get('v.modo24h');
-                let data = result.getReturnValue();
-
-                if (modo24h) {
-                    for (let i = 0; i < data.length; i++) {
-                        data[i].vooIda.Hora_de_Chegada__c = window.Formatter.format(data[i].vooIda.Hora_de_Chegada__c, false);
-                        data[i].vooIda.Hora_de_Partida__c = window.Formatter.format(data[i].vooIda.Hora_de_Partida__c, false);
-                        data[i].vooVolta.Hora_de_Chegada__c = window.Formatter.format(data[i].vooVolta.Hora_de_Chegada__c, false);
-                        data[i].vooVolta.Hora_de_Partida__c = window.Formatter.format(data[i].vooVolta.Hora_de_Partida__c, false);
-                    }
-                }
-
-                component.set('v.voos', data);
-            } else if (state === 'ERROR') {
-                window.console.error(result.getError());
-            }
-        });
-
-        $A.enqueueAction(action);
-    },
-
-    getToday : function() {
-        //2021-01-15
-        const today = new Date();
-        return today.getFullYear() + '-' + ((today.getMonth() + 1) > 10 ? (today.getMonth() + 1) : '0' + (today.getMonth() + 1)) + '-' + (today.getDate() > 10 ? today.getDate() : '0' + today.getDate());
-    }
-})
+    <ltng:require scripts="{!$Resource.formatter}" afterScriptsLoaded="{!c.afterScriptsLoaded}" />
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col">
+            <c:lookupField objectAPIName="Aeroporto__c"
+                           label="Aeroporto de Origem"
+                           returnFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           queryFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           selectedId="{!v.aeroportoOrigem}"
+                           showAddNew="false" />
+        </div>
+        <div class="slds-col">
+            <c:lookupField objectAPIName="Aeroporto__c"
+                           label="Aeroporto de Destino"
+                           returnFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           queryFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           selectedId="{!v.aeroportoDestino}"
+                           showAddNew="false" />
+        </div>
+    </div>
+    <aura:iteration items="{!v.voos}" var="voo">
+        <c:cardTicket vooIda="{!voo.vooIda}"
+                      vooVolta="{!voo.vooVolta}"
+                      moeda="{!v.moeda}">
+        </c:cardTicket>
+    </aura:iteration>
+</aura:component>

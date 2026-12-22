@@ -1,25 +1,36 @@
-({
-    init : function(component, event, helper) {
-        component.set("v.minDate", helper.getToday());
-    },
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId" access="global" controller="TicketsController">
+    <aura:attribute name="voos" type="Object" default="[]"/>
+    <aura:handler name="init" value="this" action="{!c.init}"/>
+    <aura:attribute name="moeda" type="String" default="BRL"/>
+    <aura:attribute name="modo24h" type="Boolean" default="false" />
+    <aura:attribute name="aeroportoOrigem" type="String"/>
+    <aura:attribute name="aeroportoDestino" type="String"/>
 
-    handleClick : function(component, event, helper) {
-        let aeroportoOrigem = component.get("v.aeroportoOrigem");
-        let aeroportoDestino = component.get("v.aeroportoDestino");
-        let dataPartida = component.get("v.dataPartida");
-        let dataRetorno = component.get("v.dataRetorno");
+    <aura:handler name="ticketEventClick" event="c:ticketEventClick" action="{!c.handlerEventClick}"/>
 
-        helper.loadVoos(component, aeroportoOrigem, aeroportoDestino, dataPartida, dataRetorno);
-    },
-
-    handlerEventClick : function(component, event, helper) {
-        const idVooIda = event.getParam("IdVooIda");
-        const idVooVolta = event.getParam("IdVooVolta");
-
-        window.console.log(idVooIda, idVooVolta);
-    },
-
-    afterScriptsLoaded : function(component, event, helper) {
-        window.console.log("Carregado com sucesso.");
-    }
-})
+    <ltng:require scripts="{!$Resource.formatter}" afterScriptsLoaded="{!c.afterScriptsLoaded}" />
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col">
+            <c:lookupField objectAPIName="Aeroporto__c"
+                           label="Aeroporto de Origem"
+                           returnFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           queryFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           selectedId="{!v.aeroportoOrigem}"
+                           showAddNew="false" />
+        </div>
+        <div class="slds-col">
+            <c:lookupField objectAPIName="Aeroporto__c"
+                           label="Aeroporto de Destino"
+                           returnFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           queryFields="['Name', 'Sigla__c', 'Estado__r.Name']"
+                           selectedId="{!v.aeroportoDestino}"
+                           showAddNew="false" />
+        </div>
+    </div>
+    <aura:iteration items="{!v.voos}" var="voo">
+        <c:cardTicket vooIda="{!voo.vooIda}"
+                      vooVolta="{!voo.vooVolta}"
+                      moeda="{!v.moeda}">
+        </c:cardTicket>
+    </aura:iteration>
+</aura:component>
