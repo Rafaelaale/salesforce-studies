@@ -1,62 +1,48 @@
 <aura:component implements="flexipage:availableForAllPageTypes" access="global">
-    <aura:attribute name="companhiaOrigem" type="String" default="GOL" />
-    <aura:attribute name="horaSaidaOrigem" type="String" default="07:00" />
-    <aura:attribute name="siglaAeroportoOrigemVooIda" type="String" default="CGH" />
 
-    <aura:attribute name="horaChegaDestino" type="String" default="08:00" />
-    <aura:attribute name="siglaAeroportoDestinoVooIda" type="String" default="SDU" />
-    <aura:attribute name="vooOrigemChegaOutroDia" type="Boolean" default="True" />
-
-    <aura:attribute name="companhiaDestino" type="String" default="LATAM" />
-    <aura:attribute name="horaSaidaDestino" type="String" default="10:00" />
-    <aura:attribute name="siglaAeroportoDestinoVooVolta" type="String" default="SDU" />
-
-    <aura:attribute name="horaChegadaOrigem" type="String" default="11:00" />
-    <aura:attribute name="siglaAeroportoOrigemVooVolta" type="String" default="CGH" />
-    <aura:attribute name="vooDestinoChegaOutroDia" type="Boolean" default="False" />
-
-    <aura:attribute name="valor" type="Decimal" default="200" />
+    <aura:attribute name="vooIda" type="Object" default="{}" />
+    <aura:attribute name="vooVolta" type="Object" default="{}" />
     <aura:attribute name="moeda" type="String" default="USD" />
 
     <lightning:card>
         <div class="slds-grid slds-grid_align-space">
             <div class="slds-col slds-m-top_large">
-                <p>{!v.companhiaOrigem}</p>
-                <p>{!v.companhiaDestino}</p>
+                <p>{!v.vooIda.Companhia__c}</p>
+                <p>{!v.vooVolta.Companhia__c}</p>
             </div>
             <div class="slds-col">
                 <!-- Voo Origem -->
                 <div class="slds-grid slds-gutters">
                     <div class="slds-col">
-                        <p><strong>{!v.horaSaidaOrigem}</strong></p>
-                        <p>{!v.siglaAeroportoOrigemVooIda}</p>
+                        <p><strong>{!v.vooIda.Hora_de_Partida__c}</strong></p>
+                        <p>{!v.vooIda.Aeroporto_Partida__r.Sigla__c}</p>
                     </div>
                     <div class="slds-col">
                         <div class="seta"></div>
                     </div>
                     <div class="slds-col">
-                        <p><strong>{!v.horaChegaDestino}</strong></p>
-                        <p>{!v.siglaAeroportoDestinoVooIda}</p>
+                        <p><strong>{!v.vooIda.Hora_de_Chegada__c} <aura:if isTrue="{!v.vooIda.Data_Partida__c != v.vooIda.Data_Chegada__c}"> +1</aura:if></strong></p>
+                        <p>{!v.vooIda.Aeroporto_Chegada__r.Sigla__c}</p>
                     </div>
                 </div>
                 <!-- Voo Destino -->
-                <div class="slds-grid slds-gutters">
+                <div class="slds-grid slds-gutters slds-m-top_medium">
                     <div class="slds-col">
-                        <p><strong>{!v.horaSaidaDestino}</strong></p>
-                        <p>{!v.siglaAeroportoDestinoVooVolta}</p>
+                        <p><strong>{!v.vooVolta.Hora_de_Partida__c}</strong></p>
+                        <p>{!v.vooVolta.Aeroporto_Partida__r.Sigla__c}</p>
                     </div>
                     <div class="slds-col">
                         <div class="seta"></div>
                     </div>
                     <div class="slds-col">
-                        <p><strong>{!v.horaChegadaOrigem}</strong></p>
-                        <p>{!v.siglaAeroportoOrigemVooVolta}</p>
+                        <p><strong>{!v.vooVolta.Hora_de_Chegada__c} <aura:if isTrue="{!v.vooVolta.Data_Partida__c != v.vooVolta.Data_Chegada__c}"> +1</aura:if></strong></p>
+                        <p>{!v.vooVolta.Aeroporto_Chegada__r.Sigla__c}</p>
                     </div>
                 </div>
             </div>
-            <div class="slds-col">
-                <p><strong><lightning:formattedNumber value="{!v.valor}" style="currency" currencyCode="{!v.moeda}" currencyDisplayAs="name" /></strong></p>
-                <lightning:button variant="brand" label="Reservar" title="Reservar" onclick="{!c.reservaHandleClick}" />
+            <div class="slds-col slds-m-top_large">
+                <p><strong><lightning:formattedNumber value="{!v.vooIda.Valor__c + v.vooVolta.Valor__c}" style="currency" currencyCode="{!v.moeda}" currencyDisplayAs="code" /></strong></p>
+                <lightning:button variant="brand" label="Reservar" title="Reservar" onclick="{!c.reservaHandleClick }" />
             </div>
         </div>
     </lightning:card>

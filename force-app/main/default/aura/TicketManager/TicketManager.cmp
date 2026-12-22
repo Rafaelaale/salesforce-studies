@@ -1,11 +1,12 @@
 <aura:component implements="flexipage:availableForAllPageTypes" access="global" controller="TicketsController">
     <aura:attribute name="voos" type="Object" default="[]"/>
     <aura:handler name="init" value="this" action="{!c.init}"/>
+    <aura:attribute name="moeda" type="String" default="BRL"/>
 
     <aura:iteration items="{!v.voos}" var="voo">
-        <c:cardTicket companhiaOrigem="{!voo.vooIda.Companhia__c}"
-                      companhiaDestino="{!voo.vooVolta.Companhia__c}">
-
+        <c:cardTicket vooIda="{!voo.vooIda}"
+                      vooVolta="{!voo.vooVolta}"
+                      moeda="{!v.moeda}">
         </c:cardTicket>
     </aura:iteration>
 </aura:component>
