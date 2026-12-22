@@ -1,0 +1,10 @@
+<template>
+    <template if:true={verdadeiro}>
+        <lightning-button label="Seu verdeiro"></lightning-button>
+    </template>
+    <template if:false={falso}>
+        <lightning-card>
+            Sou falso
+        </lightning-card>
+    </template>
+</template>
